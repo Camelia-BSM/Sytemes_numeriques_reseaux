@@ -1,0 +1,28 @@
+// C++ code
+//
+
+int sortie = A0; 
+int button = 10;
+int led = 13;
+void setup()
+{
+  pinMode(led, OUTPUT);
+  pinMode(button, INPUT);
+  pinMode(A0, INPUT);
+  Serial.begin(96000);
+}
+
+void loop()
+{
+  
+  int etat_button = digitalRead(button);
+  int lecture = analogRead(sortie);
+  float valeur = lecture*0.0048;
+  Serial.print("La valeur de tension est ");
+  Serial.println(valeur);
+  if(etat_button == 1 && valeur < 2.5) {
+  	digitalWrite(led, HIGH);
+  } else {
+  	digitalWrite(led, LOW);
+  }
+}
